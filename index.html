@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarot Virutal</title>
+</head>
+<body>
+    <button onclick="draw()">Puxar carta</button>
+</body>
+
+<script>
+    async function draw() {
+        let url = "https://tarotapi.dev/api/v1/cards";
+        let data = await fetch(url);
+        let result = await data.json();
+
+        let cardsArray = result.cards
+
+        let randomCard = cardsArray[Math.floor(Math.random() * cardsArray.length)];
+
+        console.log(result);
+    }
+</script>
+</html>
